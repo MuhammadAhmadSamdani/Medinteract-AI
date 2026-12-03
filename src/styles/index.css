@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+@import '@xyflow/react/dist/style.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --app-bg: #ffffff;
+  --app-sidebar: #f9f9f9;
+  --app-surface: #ffffff;
+  --app-subtle: #f4f4f4;
+  --app-hover: #ececec;
+  --app-border: #e5e5e5;
+  --app-border-strong: #d4d4d4;
+  --app-text: #0d0d0d;
+  --app-muted: #5d5d5d;
+  --app-faint: #8f8f8f;
+  --app-accent: #0f8a5f;
+  --app-accent-hover: #0b734f;
+  --app-accent-soft: #e8f5ef;
+  --app-accent-text: #0b6b4a;
+  --app-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.06);
+  color-scheme: light;
+}
+
+.dark {
+  --app-bg: #212121;
+  --app-sidebar: #181818;
+  --app-surface: #2a2a2a;
+  --app-subtle: #303030;
+  --app-hover: #383838;
+  --app-border: #383838;
+  --app-border-strong: #4a4a4a;
+  --app-text: #ececec;
+  --app-muted: #b4b4b4;
+  --app-faint: #8a8a8a;
+  --app-accent: #2fb380;
+  --app-accent-hover: #3fc48f;
+  --app-accent-soft: rgba(47, 179, 128, 0.12);
+  --app-accent-text: #5fd1a2;
+  --app-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif;
+  --color-bg: var(--app-bg);
+  --color-sidebar: var(--app-sidebar);
+  --color-surface: var(--app-surface);
+  --color-subtle: var(--app-subtle);
+  --color-hover: var(--app-hover);
+  --color-line: var(--app-border);
+  --color-line-strong: var(--app-border-strong);
+  --color-fg: var(--app-text);
+  --color-muted: var(--app-muted);
+  --color-faint: var(--app-faint);
+  --color-accent: var(--app-accent);
+  --color-accent-hover: var(--app-accent-hover);
+  --color-accent-soft: var(--app-accent-soft);
+  --color-accent-text: var(--app-accent-text);
+  --shadow-soft: var(--app-shadow);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: var(--app-border);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--app-accent);
+    outline-offset: 2px;
+  }
+}
+
+::selection {
+  background: color-mix(in srgb, var(--app-accent) 25%, transparent);
+}
+
+/* Thin, unobtrusive scrollbars */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--app-border-strong) transparent;
+}
+
+.urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.1;
+}
+
+/* React Flow theming */
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-node-border-radius: 10px;
+  --xy-controls-button-background-color: var(--app-surface);
+  --xy-controls-button-background-color-hover: var(--app-hover);
+  --xy-controls-button-color: var(--app-text);
+  --xy-controls-button-border-color: var(--app-border);
+  --xy-edge-label-background-color: var(--app-surface);
+  --xy-edge-label-color: var(--app-text);
+}
+.react-flow__attribution {
+  background: transparent !important;
+  opacity: 0.5;
+}
+.react-flow__edge-textbg {
+  fill: var(--app-surface);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
