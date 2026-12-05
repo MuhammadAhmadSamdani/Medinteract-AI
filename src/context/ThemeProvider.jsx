@@ -2,13 +2,14 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { local } from '../services/storage'
 
 const DEFAULTS = {
-  theme: 'system', // light | dark | system
+  theme: 'system',
   defaultView: 'patient', // patient | doctor
   language: 'en', // en | ur (Patient View explanations)
   temporaryByDefault: false,
 }
 
 const SettingsContext = createContext(null)
+const THEME_COLORS = { light: '#f5f7fa', dark: '#0f141a', purple: '#16131b' }
 
 export function ThemeProvider({ children }) {
   const [settings, setSettings] = useState(() => ({ ...DEFAULTS, ...local.get('settings', {}) }))
@@ -21,11 +22,13 @@ export function ThemeProvider({ children }) {
     return () => mq.removeEventListener('change', on)
   }, [])
 
-  const resolvedTheme = settings.theme === 'system' ? (systemDark ? 'dark' : 'light') : settings.theme
+  const resolvedTheme = Object.hasOwn(THEME_COLORS, settings.theme) ? settings.theme : systemDark ? 'dark' : 'light'
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', resolvedTheme === 'dark')
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolvedTheme === 'dark' ? '#212121' : '#ffffff')
+    const root = document.documentElement
+    root.classList.toggle('dark', resolvedTheme !== 'light')
+    root.dataset.theme = resolvedTheme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[resolvedTheme])
   }, [resolvedTheme])
 
   useEffect(() => local.set('settings', settings), [settings])

@@ -4,16 +4,18 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Intelligent Prescription & Drug Interaction Analysis" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Review prescriptions, confirm medicines, and check potential drug interactions with MedInteract AI." />
+    <meta name="theme-color" content="#f5f7fa" />
     <title>MedInteract AI</title>
     <script>
       // Apply the saved theme before first paint to avoid a flash.
       try {
         var s = JSON.parse(localStorage.getItem('medinteract:settings') || '{}');
-        var t = s.theme || 'system';
-        var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        if (dark) document.documentElement.classList.add('dark');
+        var colors = { light: '#f5f7fa', dark: '#0f141a', purple: '#16131b' };
+        var t = Object.hasOwn(colors, s.theme) ? s.theme : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+        document.documentElement.classList.toggle('dark', t !== 'light');
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', colors[t]);
       } catch (e) {}
     </script>
   </head>

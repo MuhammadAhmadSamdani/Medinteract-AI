@@ -21,10 +21,10 @@ export function ViewSelector({ value, onChange, side = 'top' }) {
           aria-haspopup="menu"
           aria-expanded={open}
           aria-label={`Analysis view: ${current.label}`}
-          className="flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-muted transition-colors hover:bg-hover hover:text-fg"
+          className="work-button work-button-outline"
         >
           <current.icon className="size-4" />
-          <span className="hidden sm:inline">{current.label}</span>
+          <span>{current.label}</span>
           <ChevronDown className="size-3.5" />
         </button>
       )}
@@ -32,6 +32,7 @@ export function ViewSelector({ value, onChange, side = 'top' }) {
       {VIEWS.map((v) => (
         <button
           key={v.value}
+          type="button"
           role="menuitem"
           onClick={() => onChange(v.value)}
           className={cn('flex w-full items-start gap-3 rounded-lg px-2.5 py-2 text-left hover:bg-hover focus-visible:bg-hover', value === v.value && 'bg-hover/60')}

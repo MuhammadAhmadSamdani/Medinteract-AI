@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
-import { Settings, UserRound, Sun, Moon, Monitor, Database, LayoutDashboard, LogOut, ChevronsUpDown } from 'lucide-react'
+import { Settings, UserRound, Database, LayoutDashboard, LogOut, ChevronsUpDown } from 'lucide-react'
+import { THEME_OPTIONS } from './ThemePicker'
 import { Dropdown, MenuItem, MenuSeparator, MenuLabel, Badge, Tooltip } from '../ui'
 import { useAuth } from '../../context/AuthContext'
 import { useSettings } from '../../context/ThemeProvider'
@@ -14,7 +15,7 @@ export function Avatar({ name = '?', className }) {
     .join('')
     .toUpperCase()
   return (
-    <span className={cn('inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-white', className)} aria-hidden>
+    <span className={cn('inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-on-accent', className)} aria-hidden>
       {initials}
     </span>
   )
@@ -26,12 +27,6 @@ export function AccountDropdown({ collapsed }) {
   const { openSettings, setProfileOpen, setMobileSidebar } = useUI()
   const navigate = useNavigate()
   if (!user) return null
-
-  const themes = [
-    { value: 'light', label: 'Light', icon: Sun },
-    { value: 'dark', label: 'Dark', icon: Moon },
-    { value: 'system', label: 'System', icon: Monitor },
-  ]
 
   return (
     <Dropdown
@@ -90,14 +85,15 @@ export function AccountDropdown({ collapsed }) {
       <MenuSeparator />
       <MenuLabel>Theme</MenuLabel>
       <div className="flex gap-1 px-1.5 pb-1" data-keep-open>
-        {themes.map((t) => (
+        {THEME_OPTIONS.map((t) => (
           <button
             key={t.value}
+            type="button"
             role="menuitemradio"
             aria-checked={settings.theme === t.value}
             onClick={() => update({ theme: t.value })}
             className={cn(
-              'flex flex-1 flex-col items-center gap-1 rounded-lg py-2 text-xs transition-colors hover:bg-hover',
+              'flex flex-1 flex-col items-center gap-1 rounded-lg px-1 py-2 text-center text-xs transition-colors hover:bg-hover',
               settings.theme === t.value ? 'bg-hover font-medium text-fg' : 'text-muted',
             )}
           >

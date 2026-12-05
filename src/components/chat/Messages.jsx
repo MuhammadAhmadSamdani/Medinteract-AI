@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Copy, Check, RefreshCw, ChevronDown, Download, FlaskConical } from 'lucide-react'
+import { BookOpenText, Copy, Check, RefreshCw, ChevronDown, Download, FlaskConical, MessageSquareText } from 'lucide-react'
 import { AttachmentPreview } from '../composer/FilePreview'
 import { IconButton, Skeleton } from '../ui'
-import { LogoMark } from '../brand/Logo'
 import { InteractionGraph } from '../analysis/InteractionGraph'
 import { cn } from '../../utils'
 
@@ -46,25 +45,26 @@ export function RichText({ text }) {
 
 export function UserMessage({ msg }) {
   return (
-    <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col items-end gap-2">
+    <motion.article initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="case-question">
+      <h3><MessageSquareText size={15} /> Question</h3>
       {msg.attachments?.length > 0 && (
-        <div className="flex flex-wrap justify-end gap-2">
+        <div className="flex flex-wrap gap-2">
           {msg.attachments.map((a) => (
             <AttachmentPreview key={a.id} att={a} large={msg.attachments.length === 1} />
           ))}
         </div>
       )}
-      {msg.text && <div className="max-w-[85%] whitespace-pre-wrap rounded-3xl bg-subtle px-4 py-2.5 text-[15px] leading-6 dark:bg-hover">{msg.text}</div>}
-    </motion.div>
+      {msg.text && <p className="whitespace-pre-wrap text-[15px] leading-6">{msg.text}</p>}
+    </motion.article>
   )
 }
 
-export function AssistantShell({ children, className }) {
+function AssistantShell({ children, className }) {
   return (
-    <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className={cn('flex gap-3 sm:gap-4', className)}>
-      <LogoMark className="mt-0.5 hidden size-7 shrink-0 sm:block" />
+    <motion.article initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className={cn('case-answer', className)}>
+      <h3><BookOpenText size={16} /> Report explanation</h3>
       <div className="min-w-0 flex-1">{children}</div>
-    </motion.div>
+    </motion.article>
   )
 }
 
@@ -127,7 +127,7 @@ export function Suggestions({ items, onPick, className }) {
   return (
     <div className={cn('mt-3 flex flex-wrap gap-2', className)}>
       {items.map((s) => (
-        <button key={s} onClick={() => onPick(s)} className="rounded-full border border-line bg-surface px-3 py-1.5 text-[13px] text-muted transition-colors hover:bg-subtle hover:text-fg">
+        <button key={s} type="button" onClick={() => onPick(s)} className="work-button work-button-outline">
           {s}
         </button>
       ))}

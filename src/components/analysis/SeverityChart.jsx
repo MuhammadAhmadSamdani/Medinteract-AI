@@ -1,5 +1,5 @@
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid } from 'recharts'
-import { SEVERITY } from '../../utils/severity'
+import { severityColor } from '../../utils/severity'
 
 const tooltipStyle = {
   background: 'var(--app-surface)',
@@ -28,7 +28,7 @@ export function SeverityChart({ summary, height = 200 }) {
           <Tooltip cursor={{ fill: 'var(--app-subtle)' }} contentStyle={tooltipStyle} formatter={(v) => [`${v} pair${v === 1 ? '' : 's'}`, 'Medicine pairs']} />
           <Bar dataKey="value" radius={[6, 6, 0, 0]} maxBarSize={44}>
             {data.map((d) => (
-              <Cell key={d.key} fill={SEVERITY[d.key].color} />
+              <Cell key={d.key} fill={severityColor(d.key)} />
             ))}
           </Bar>
         </BarChart>

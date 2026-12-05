@@ -8,11 +8,11 @@ import { useClickOutside } from '../../hooks'
 /* ---------------- Button ---------------- */
 const VARIANTS = {
   primary: 'bg-fg text-bg hover:opacity-90',
-  accent: 'bg-accent text-white hover:bg-accent-hover',
+  accent: 'bg-accent text-on-accent hover:bg-accent-hover',
   secondary: 'border border-line bg-surface text-fg hover:bg-subtle',
   ghost: 'text-fg hover:bg-hover',
-  danger: 'bg-red-600 text-white hover:bg-red-700',
-  'danger-ghost': 'text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10',
+  danger: 'bg-accent font-semibold text-on-accent hover:bg-accent-hover',
+  'danger-ghost': 'font-semibold text-fg hover:bg-hover hover:underline',
 }
 const SIZES = { sm: 'h-8 px-3 text-[13px]', md: 'h-9 px-3.5 text-sm', lg: 'h-11 px-5 text-sm' }
 
@@ -154,7 +154,7 @@ export function MenuItem({ icon: Icon, children, danger, hint, className, ...pro
       role="menuitem"
       className={cn(
         'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm outline-none transition-colors hover:bg-hover focus-visible:bg-hover disabled:opacity-40',
-        danger ? 'text-red-600 dark:text-red-400' : 'text-fg',
+        danger ? 'font-semibold text-fg' : 'text-fg',
         className,
       )}
       {...props}
@@ -271,11 +271,11 @@ export function Badge({ children, className, tone = 'neutral' }) {
   const tones = {
     neutral: 'bg-subtle text-muted ring-line',
     accent: 'bg-accent-soft text-accent-text ring-accent/20',
-    amber: 'bg-amber-50 text-amber-800 ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-300 dark:ring-amber-400/25',
-    red: 'bg-red-50 text-red-700 ring-red-600/20 dark:bg-red-500/10 dark:text-red-300 dark:ring-red-400/25',
-    blue: 'bg-blue-50 text-blue-700 ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-300 dark:ring-blue-400/25',
+    amber: 'bg-amber-500/15 text-amber-700 ring-amber-500/30 dark:text-amber-300',
+    red: 'bg-rose-500/15 font-semibold text-rose-700 ring-rose-500/30 dark:text-rose-300',
+    blue: 'bg-sky-500/15 text-sky-700 ring-sky-500/30 dark:text-sky-300',
   }
-  return <span className={cn('inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-xs font-medium ring-1 ring-inset', tones[tone], className)}>{children}</span>
+  return <span className={cn('inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset', tones[tone], className)}>{children}</span>
 }
 
 export function Switch({ checked, onChange, label, id }) {
@@ -288,7 +288,7 @@ export function Switch({ checked, onChange, label, id }) {
       onClick={() => onChange(!checked)}
       className={cn('relative inline-flex h-6 w-10 shrink-0 items-center rounded-full transition-colors', checked ? 'bg-accent' : 'bg-line-strong')}
     >
-      <span className={cn('inline-block size-5 rounded-full bg-white shadow transition-transform', checked ? 'translate-x-[18px]' : 'translate-x-0.5')} />
+      <span className={cn('inline-block size-5 rounded-full shadow transition-transform', checked ? 'translate-x-[18px] bg-on-accent' : 'translate-x-0.5 bg-white')} />
     </button>
   )
 }
@@ -299,6 +299,7 @@ export function Segmented({ value, onChange, options, size = 'md', className }) 
       {options.map((o) => (
         <button
           key={o.value}
+          type="button"
           role="radio"
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}

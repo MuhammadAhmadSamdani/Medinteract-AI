@@ -25,7 +25,7 @@ export function PatientAnalysis({ analysis }) {
   const ur = lang === 'ur'
   const { medicines, result } = analysis
   const s = result.summary
-  const missing = (v) => (v ? v : <span className="italic text-amber-700 dark:text-amber-400/90">{t.notIdentified}</span>)
+  const missing = (v) => (v ? v : <span className="italic text-muted">{t.notIdentified}</span>)
 
   return (
     <div className="space-y-6">
@@ -79,7 +79,7 @@ export function PatientAnalysis({ analysis }) {
 
         <Section icon={CircleHelp} title={t.interactions} ur={ur}>
           {result.interactions.length === 0 ? (
-            <div className="rounded-xl border border-l-[3px] border-line border-l-green-600 bg-surface p-3.5 text-sm">
+            <div className="rounded-xl border border-l-[3px] border-line border-l-line-strong bg-surface p-3.5 text-sm">
               <div className="mb-1">
                 <SeverityBadge severity="none" label={t.severity.none} />
               </div>

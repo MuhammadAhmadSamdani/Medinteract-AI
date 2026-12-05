@@ -10,11 +10,13 @@
     "dev:full": "vite --mode full",
     "full": "concurrently -k -n api,web -c green,cyan \"npm:server:watch\" \"npm:dev:full\"",
     "build": "vite build",
+    "build:client": "vite build --mode client",
     "lint": "oxlint",
     "preview": "vite preview"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/source-serif-4": "^5.3.1",
     "@xyflow/react": "^13.0.3",
     "clsx": "^2.1.1",
     "framer-motion": "^14.14.0",
@@ -36,6 +38,7 @@
     "oxlint": "^1.94.0",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
-    "vite": "^8.4.0"
+    "vite": "^8.4.0",
+    "vite-plugin-singlefile": "^2.3.4"
   }
 }

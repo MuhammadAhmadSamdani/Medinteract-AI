@@ -1,6 +1,6 @@
 # MedInteract AI — frontend MVP
 
-Intelligent Prescription & Drug Interaction Analysis. A ChatGPT-style workspace for uploading a prescription, verifying the medicines found, and reviewing drug interactions in a Patient View or a Doctor View.
+Intelligent Prescription & Drug Interaction Analysis. A case workspace for uploading prescriptions, verifying medicines, and reviewing drug interactions in Patient View or Doctor View.
 
 > **Demo build.** OCR, medicine extraction, interaction lookup and chat answers are produced by clearly labelled **mock services** using **fictional / sample data**. Nothing is clinically verified. With `npm run dev` no prescription data leaves the browser; with `npm run full` it goes only to the local backend on the same machine.
 
@@ -33,7 +33,7 @@ The backend runs the same demo services as the browser build: mock OCR (only `.t
 
 ## What works in the demo
 
-- **Workspace:** centred composer → conversation layout, Enter to send / Shift+Enter for a new line, attachments via the + menu, drag-and-drop or paste, and Patient/Doctor view selector.
+- **Workspace:** prescription intake with file, scan and camera controls, a review board with the original prescription beside the findings, and a report-specific follow-up tab. Enter submits the current form and Shift+Enter starts a new line.
 - **Uploads:** PDF, DOCX, TXT, JPG, PNG and WEBP, up to 10 MB and 5 files. TXT files are actually read; other files go through *mock OCR*, which substitutes a fictional sample text and says so in the UI. Four generated fictional sample prescriptions are offered on the home screen.
 - **Camera and scanner:** live camera, capture/retake, front/rear switch, an alignment frame, crop, rotate and brightness/contrast. Denied permissions and missing cameras are handled.
 - **Pipeline:** 8-step processing, then a **user verification step** (edit, add or remove medicines), then the interaction check.

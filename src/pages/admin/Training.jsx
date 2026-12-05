@@ -57,7 +57,7 @@ export default function Training() {
   return (
     <>
       <PageHeader title="Model Training" description="Interface for a future training backend. Runs here are simulated with synthetic metrics." />
-      <div className="mb-5 flex items-center gap-2 rounded-xl bg-amber-50 px-3.5 py-2.5 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-300">
+      <div className="mb-5 flex items-center gap-2 rounded-xl border border-dashed border-line-strong bg-subtle px-3.5 py-2.5 text-sm text-fg">
         <FlaskConical className="size-4 shrink-0" />
         Simulated training workflow — metrics below are generated for demonstration and do not reflect any real model.
       </div>
@@ -139,8 +139,8 @@ export default function Training() {
                     <YAxis tick={axis} tickLine={false} axisLine={false} />
                     <Tooltip contentStyle={tooltipStyle} />
                     <Legend wrapperStyle={{ fontSize: 12 }} />
-                    <Line type="monotone" dataKey="trainLoss" name="Training loss" stroke="#0f8a5f" strokeWidth={2} dot={false} isAnimationActive={false} />
-                    <Line type="monotone" dataKey="valLoss" name="Validation loss" stroke="#d97706" strokeWidth={2} dot={false} isAnimationActive={false} />
+                    <Line type="monotone" dataKey="trainLoss" name="Training loss" stroke="var(--app-text)" strokeWidth={2} dot={false} isAnimationActive={false} />
+                    <Line type="monotone" dataKey="valLoss" name="Validation loss" stroke="var(--app-faint)" strokeDasharray="6 4" strokeWidth={2} dot={false} isAnimationActive={false} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
@@ -153,7 +153,7 @@ export default function Training() {
                     <XAxis dataKey="epoch" tick={axis} tickLine={false} axisLine={false} />
                     <YAxis domain={[0, 1]} tick={axis} tickLine={false} axisLine={false} />
                     <Tooltip contentStyle={tooltipStyle} />
-                    <Line type="monotone" dataKey="accuracy" name="Accuracy" stroke="#2563eb" strokeWidth={2} dot={false} isAnimationActive={false} />
+                    <Line type="monotone" dataKey="accuracy" name="Accuracy" stroke="var(--app-text)" strokeWidth={2} dot={false} isAnimationActive={false} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>

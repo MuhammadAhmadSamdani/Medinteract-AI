@@ -51,7 +51,7 @@ export function DoctorAnalysis({ analysis, initialTab = 'interactions' }) {
           <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
             <div className="space-y-2">
               {result.interactions.length === 0 ? (
-                <div className="rounded-xl border border-l-[3px] border-line border-l-green-600 p-3.5 text-sm">
+                <div className="rounded-xl border border-l-[3px] border-line border-l-line-strong p-3.5 text-sm">
                   No known interactions were detected in the available data. This does not establish that the combination is safe.
                 </div>
               ) : (

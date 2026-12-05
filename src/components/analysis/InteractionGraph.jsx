@@ -17,7 +17,7 @@ import { ZoomIn, ZoomOut, Maximize, Minimize2, Expand, RotateCcw, X } from 'luci
 import { IconButton, Badge } from '../ui'
 import { SeverityBadge, SeverityDot } from './SeverityBadge'
 import { strengthText, Val } from './MedicineTable'
-import { SEVERITY, severityRank } from '../../utils/severity'
+import { SEVERITY, severityColor, severityRank } from '../../utils/severity'
 import { cn } from '../../utils'
 
 const handleStyle = { opacity: 0, width: 1, height: 1, minWidth: 0, minHeight: 0, border: 0, top: '50%', left: '50%' }
@@ -30,7 +30,7 @@ function MedicineNode({ data, selected }) {
         'rounded-xl border bg-surface px-3 py-2 text-center shadow-sm transition-shadow',
         selected ? 'ring-2 ring-accent' : '',
       )}
-      style={{ borderColor: sev ? SEVERITY[sev].color : 'var(--app-border-strong)', minWidth: 110 }}
+      style={{ borderColor: sev ? severityColor(sev) : 'var(--app-border-strong)', minWidth: 110 }}
     >
       <Handle type="target" position={Position.Top} style={handleStyle} isConnectable={false} />
       <div className="text-[13px] font-semibold leading-tight text-fg">{data.label}</div>
@@ -109,7 +109,7 @@ function buildEdges(pairs, filters, selectedId) {
   return pairs
     .filter((p) => p.status !== 'none' && filters[p.severity])
     .map((p) => {
-      const color = SEVERITY[p.severity].color
+      const color = severityColor(p.severity)
       const selected = selectedId === `${p.aId}~${p.bId}`
       return {
         id: `${p.aId}~${p.bId}`,
@@ -121,12 +121,12 @@ function buildEdges(pairs, filters, selectedId) {
         style: {
           stroke: color,
           strokeWidth: selected ? 4 : p.severity === 'high' ? 3 : 2.25,
-          strokeDasharray: p.status === 'unknown' ? '6 5' : undefined,
+          strokeDasharray: SEVERITY[p.severity].dash,
           opacity: selected || !selectedId ? 1 : 0.55,
         },
         markerEnd: undefined,
         label: selected ? SEVERITY[p.severity].label : undefined,
-        labelStyle: { fontSize: 11, fontWeight: 600, fill: color },
+        labelStyle: { fontSize: 11, fontWeight: 600, fill: 'var(--app-text)' },
         labelBgPadding: [6, 3],
         labelBgBorderRadius: 6,
       }
@@ -240,14 +240,14 @@ function Graph({ analysis, height }) {
         </div>
           <div className="flex flex-wrap gap-x-4 gap-y-1 px-1 text-[11px] text-muted" aria-label="Legend">
             <span className="font-medium">Legend</span>
-            {['high', 'moderate', 'low'].map((s) => (
+            {FILTERS.map((s) => (
               <span key={s} className="inline-flex items-center gap-1.5">
-                <span className="h-0.5 w-4 rounded" style={{ background: SEVERITY[s].color }} /> {SEVERITY[s].label}
+                <svg width="24" height="8" aria-hidden="true">
+                  <line x1="0" y1="4" x2="24" y2="4" stroke={severityColor(s)} strokeWidth={s === 'high' ? 3 : 2} strokeDasharray={SEVERITY[s].dash} />
+                </svg>
+                {SEVERITY[s].label}
               </span>
             ))}
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-4 border-t-2 border-dashed" style={{ borderColor: SEVERITY.unknown.color }} /> Unknown
-            </span>
           </div>
         </div>
 

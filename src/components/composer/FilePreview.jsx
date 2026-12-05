@@ -15,7 +15,7 @@ export function PendingFilePreview({ item, onRemove }) {
       {isImg ? (
         <img src={url} alt="" className="size-11 rounded-lg object-cover" />
       ) : (
-        <span className="flex size-11 items-center justify-center rounded-lg bg-accent text-white">
+        <span className="flex size-11 items-center justify-center rounded-lg bg-accent text-on-accent">
           <Icon className="size-5" />
         </span>
       )}
@@ -28,6 +28,7 @@ export function PendingFilePreview({ item, onRemove }) {
         </div>
       </div>
       <button
+        type="button"
         onClick={onRemove}
         aria-label={`Remove ${file.name}`}
         className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full border border-line bg-fg text-bg opacity-90 shadow hover:opacity-100"
@@ -66,7 +67,7 @@ export function AttachmentPreview({ att, large }) {
       className="flex items-center gap-2.5 rounded-2xl border border-line bg-surface p-2 pr-4"
       title={missing ? 'File no longer available in this browser' : `Open ${att.name}`}
     >
-      <span className="flex size-10 items-center justify-center rounded-lg bg-accent text-white">
+      <span className="flex size-10 items-center justify-center rounded-lg bg-accent text-on-accent">
         <Icon className="size-5" />
       </span>
       <span className="min-w-0">

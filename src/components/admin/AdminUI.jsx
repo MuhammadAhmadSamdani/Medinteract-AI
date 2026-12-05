@@ -5,35 +5,35 @@ import { formatBytes, cn } from '../../utils'
 
 export function PageHeader({ title, description, actions }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <div className="admin-page-header">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight">{title}</h1>
-        {description && <p className="mt-1 text-sm text-muted">{description}</p>}
+        <h1>{title}</h1>
+        {description && <p>{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>
   )
 }
 
-export function StatCard({ label, value, hint, icon: Icon }) {
+export function StatCard({ label, value, hint, icon: Icon, tone }) {
   return (
-    <div className="rounded-xl border border-line bg-surface p-4">
-      <div className="flex items-center justify-between text-xs font-medium text-muted">
-        {label}
-        {Icon && <Icon className="size-4 text-faint" />}
+    <div className="admin-stat" data-tone={tone}>
+      <div className="admin-stat-top">
+        <span className="admin-stat-label">{label}</span>
+        {Icon && <span className="admin-stat-icon"><Icon className="size-[18px]" /></span>}
       </div>
-      <div className="mt-1.5 truncate text-2xl font-semibold tabular-nums tracking-tight">{value}</div>
-      {hint && <div className="mt-0.5 truncate text-xs text-faint">{hint}</div>}
+      <div className="admin-stat-value">{value}</div>
+      {hint && <div className="admin-stat-hint">{hint}</div>}
     </div>
   )
 }
 
 export function Panel({ title, actions, children, className }) {
   return (
-    <section className={cn('rounded-xl border border-line bg-surface', className)}>
+    <section className={cn('admin-panel', className)}>
       {title && (
-        <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
-          <h2 className="text-sm font-semibold">{title}</h2>
+        <div className="admin-panel-head">
+          <h2>{title}</h2>
           {actions}
         </div>
       )}
@@ -72,7 +72,7 @@ export function DataTable({ rows, columns, searchKeys = [], filter, emptyTitle =
   const visible = filtered.slice(current * pageSize, current * pageSize + pageSize)
 
   return (
-    <div className="rounded-xl border border-line bg-surface">
+    <div className="admin-panel admin-table">
       <div className="flex flex-wrap items-center gap-2 border-b border-line p-3">
         <div className="relative min-w-[200px] flex-1">
           <Search className="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-faint" />

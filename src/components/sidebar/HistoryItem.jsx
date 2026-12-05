@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, useNavigate, useMatch } from 'react-router-dom'
-import { MoreHorizontal, Pencil, Pin, PinOff, Download, Trash2 } from 'lucide-react'
+import { FileText, MoreHorizontal, Pencil, Pin, PinOff, Download, Trash2 } from 'lucide-react'
 import { Dropdown, MenuItem, MenuSeparator, ConfirmDialog } from '../ui'
 import { useHistory } from '../../context/HistoryContext'
 import { useToast } from '../../context/ToastContext'
@@ -65,7 +65,7 @@ export function HistoryItem({ conv }) {
           }
           title={conv.title}
         >
-          {conv.pinned && <Pin className="size-3 shrink-0 text-faint" />}
+          {conv.pinned ? <Pin className="size-3.5 shrink-0 text-faint" /> : <FileText className="size-3.5 shrink-0 text-faint" />}
           <span className="truncate">{conv.title}</span>
         </NavLink>
         <div className={cn('absolute right-1 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100', (menuOpen || activeId === conv.id) && 'opacity-100')}>

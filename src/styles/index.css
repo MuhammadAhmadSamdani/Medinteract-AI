@@ -1,44 +1,64 @@
 @import 'tailwindcss';
 @import '@xyflow/react/dist/style.css';
+@import './workspace.css';
+@import './auth.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --app-bg: #ffffff;
-  --app-sidebar: #f9f9f9;
+  --app-bg: #f5f5f5;
+  --app-sidebar: #fafafa;
   --app-surface: #ffffff;
-  --app-subtle: #f4f4f4;
-  --app-hover: #ececec;
-  --app-border: #e5e5e5;
-  --app-border-strong: #d4d4d4;
-  --app-text: #0d0d0d;
-  --app-muted: #5d5d5d;
-  --app-faint: #8f8f8f;
-  --app-accent: #0f8a5f;
-  --app-accent-hover: #0b734f;
-  --app-accent-soft: #e8f5ef;
-  --app-accent-text: #0b6b4a;
+  --app-subtle: #f0f0f0;
+  --app-hover: #e8e8e8;
+  --app-border: #dedede;
+  --app-border-strong: #b3b3b3;
+  --app-text: #141414;
+  --app-muted: #4d4d4d;
+  --app-faint: #646464;
+  --app-accent: #171717;
+  --app-accent-hover: #383838;
+  --app-accent-soft: #ebebeb;
+  --app-accent-text: #242424;
+  --app-on-accent: #ffffff;
+  --severity-high: #171717;
+  --severity-moderate: #505050;
+  --severity-low: #707070;
+  --severity-unknown: #666666;
+  --severity-none: #ababab;
   --app-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.06);
   color-scheme: light;
 }
 
 .dark {
-  --app-bg: #212121;
-  --app-sidebar: #181818;
-  --app-surface: #2a2a2a;
-  --app-subtle: #303030;
-  --app-hover: #383838;
-  --app-border: #383838;
-  --app-border-strong: #4a4a4a;
-  --app-text: #ececec;
-  --app-muted: #b4b4b4;
-  --app-faint: #8a8a8a;
-  --app-accent: #2fb380;
-  --app-accent-hover: #3fc48f;
-  --app-accent-soft: rgba(47, 179, 128, 0.12);
-  --app-accent-text: #5fd1a2;
+  --app-bg: #141414;
+  --app-sidebar: #191919;
+  --app-surface: #1f1f1f;
+  --app-subtle: #292929;
+  --app-hover: #343434;
+  --app-border: #3c3c3c;
+  --app-border-strong: #626262;
+  --app-text: #f5f5f5;
+  --app-muted: #d0d0d0;
+  --app-faint: #b0b0b0;
+  --app-accent: #f0f0f0;
+  --app-accent-hover: #d8d8d8;
+  --app-accent-soft: #323232;
+  --app-accent-text: #f0f0f0;
+  --app-on-accent: #171717;
+  --severity-high: #f5f5f5;
+  --severity-moderate: #cccccc;
+  --severity-low: #adadad;
+  --severity-unknown: #a4a4a4;
+  --severity-none: #696969;
   --app-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
   color-scheme: dark;
+}
+
+:root[data-theme='purple'] {
+  --app-accent-soft: #302a35;
+  --app-accent-text: #d9c0ee;
+  --app-focus: #b99bd5;
 }
 
 @theme inline {
@@ -58,6 +78,7 @@
   --color-accent-hover: var(--app-accent-hover);
   --color-accent-soft: var(--app-accent-soft);
   --color-accent-text: var(--app-accent-text);
+  --color-on-accent: var(--app-on-accent);
   --shadow-soft: var(--app-shadow);
 }
 
@@ -70,6 +91,7 @@ body,
 @layer base {
   body {
     @apply bg-bg text-fg font-sans antialiased;
+    accent-color: var(--app-accent);
     font-feature-settings: 'cv11', 'ss01';
   }
 
@@ -80,7 +102,7 @@ body,
   }
 
   :focus-visible {
-    outline: 2px solid var(--app-accent);
+    outline: 2px solid var(--app-focus, var(--app-accent));
     outline-offset: 2px;
   }
 }
@@ -88,6 +110,8 @@ body,
 ::selection {
   background: color-mix(in srgb, var(--app-accent) 25%, transparent);
 }
+
+.theme-picker { width: auto; min-width: 8rem; flex-shrink: 0; }
 
 /* Thin, unobtrusive scrollbars */
 .scroll-thin {
@@ -103,6 +127,11 @@ body,
 /* React Flow theming */
 .react-flow {
   --xy-background-color: transparent;
+  --xy-edge-stroke: var(--app-muted);
+  --xy-connectionline-stroke: var(--app-muted);
+  --xy-node-boxshadow-selected: 0 0 0 1px var(--app-text);
+  --xy-selection-background-color: color-mix(in srgb, var(--app-text) 8%, transparent);
+  --xy-selection-border: 1px dotted var(--app-muted);
   --xy-node-border-radius: 10px;
   --xy-controls-button-background-color: var(--app-surface);
   --xy-controls-button-background-color-hover: var(--app-hover);

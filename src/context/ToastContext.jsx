@@ -39,7 +39,7 @@ export function ToastProvider({ children }) {
                 className="pointer-events-auto flex max-w-md items-start gap-2.5 rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm shadow-soft"
                 role={t.type === 'error' ? 'alert' : 'status'}
               >
-                <Icon className={`mt-0.5 size-4 shrink-0 ${t.type === 'error' ? 'text-red-500' : t.type === 'success' ? 'text-accent' : 'text-muted'}`} />
+                <Icon className={`mt-0.5 size-4 shrink-0 ${t.type === 'info' ? 'text-muted' : 'text-fg'}`} />
                 <span className="flex-1">{t.message}</span>
                 <button onClick={() => dismiss(t.id)} className="text-faint hover:text-fg" aria-label="Dismiss notification">
                   <X className="size-4" />

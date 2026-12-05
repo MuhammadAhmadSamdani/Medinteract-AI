@@ -70,7 +70,7 @@ export default function Statistics() {
                   <XAxis dataKey="day" tick={axis} tickLine={false} axisLine={false} interval="preserveStartEnd" />
                   <YAxis allowDecimals={false} tick={axis} tickLine={false} axisLine={false} />
                   <Tooltip contentStyle={tooltipStyle} />
-                  <Area type="monotone" dataKey="analyses" stroke="#0f8a5f" fill="#0f8a5f" fillOpacity={0.12} strokeWidth={2} />
+                  <Area type="monotone" dataKey="analyses" stroke="var(--app-text)" fill="var(--app-text)" fillOpacity={0.12} strokeWidth={2} />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -85,7 +85,7 @@ export default function Statistics() {
                   <Tooltip contentStyle={tooltipStyle} cursor={{ fill: 'var(--app-subtle)' }} />
                   <Bar dataKey="count" name="Analyses" radius={[0, 6, 6, 0]} maxBarSize={22}>
                     {stats.topMeds.map((m) => (
-                      <Cell key={m.name} fill="#0f8a5f" />
+                      <Cell key={m.name} fill="var(--app-text)" />
                     ))}
                   </Bar>
                 </BarChart>

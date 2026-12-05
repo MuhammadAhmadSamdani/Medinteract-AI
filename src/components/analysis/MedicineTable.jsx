@@ -1,7 +1,7 @@
 import { Badge } from '../ui'
 import { cn, isMissing } from '../../utils'
 
-export const Missing = ({ label = 'Not identified' }) => <span className="italic text-amber-700 dark:text-amber-400/90">{label}</span>
+export const Missing = ({ label = 'Not identified' }) => <span className="italic text-muted">{label}</span>
 
 export const Val = ({ v, fallback }) => (isMissing(v) ? <Missing label={fallback} /> : <>{v}</>)
 

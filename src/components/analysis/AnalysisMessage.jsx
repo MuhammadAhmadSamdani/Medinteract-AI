@@ -33,16 +33,16 @@ function SourceDetails({ ocr }) {
   )
 }
 
-export function AnalysisMessage({ analysis, view, onConfirm, onEdit, onRetry, onDownload, onPrint }) {
+export function AnalysisMessage({ analysis, view, busy, onConfirm, onEdit, onRetry, onDownload, onPrint }) {
   const { status } = analysis
 
   if (status === 'interrupted' || status === 'error')
     return (
       <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-surface p-4 text-sm">
-        <AlertTriangle className="size-5 text-amber-500" />
+        <AlertTriangle className="size-5 text-fg" />
         <span className="flex-1">{status === 'error' ? analysis.error || 'The analysis failed.' : 'This analysis was interrupted before it finished.'}</span>
         {onRetry && (
-          <Button size="sm" icon={RotateCcw} onClick={onRetry}>
+          <Button size="sm" icon={RotateCcw} disabled={busy} onClick={onRetry}>
             Retry
           </Button>
         )}
@@ -56,11 +56,11 @@ export function AnalysisMessage({ analysis, view, onConfirm, onEdit, onRetry, on
       <div className="space-y-3">
         <ProcessingSteps current={6} status="review" compact />
         {analysis.ocr?.sources?.some((s) => s.method === 'mock-substituted') && (
-          <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:bg-amber-500/10 dark:text-amber-300">
+          <p className="rounded-lg border border-dashed border-line-strong bg-subtle px-3 py-2 text-xs text-fg">
             Mock OCR: uploaded files were not actually read. Fictional sample prescription text was substituted so the workflow can be demonstrated.
           </p>
         )}
-        <MedicineReview initial={analysis.medicines} onConfirm={onConfirm} />
+        <MedicineReview initial={analysis.medicines} onConfirm={onConfirm} busy={busy} />
         <SourceDetails ocr={analysis.ocr} />
       </div>
     )
@@ -82,7 +82,7 @@ export function AnalysisMessage({ analysis, view, onConfirm, onEdit, onRetry, on
       <Disclaimer />
 
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" icon={Pencil} onClick={onEdit}>
+        <Button size="sm" icon={Pencil} disabled={busy} onClick={onEdit}>
           Edit medicines
         </Button>
         <Dropdown

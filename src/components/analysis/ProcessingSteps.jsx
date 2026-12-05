@@ -13,7 +13,7 @@ export function ProcessingSteps({ current, status, compact }) {
   if (reviewPause)
     return (
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-line bg-surface px-4 py-3 text-sm">
-        <span className="flex size-5 items-center justify-center rounded-full bg-accent text-white">
+        <span className="flex size-5 items-center justify-center rounded-full bg-accent text-on-accent">
           <Check className="size-3" strokeWidth={3} />
         </span>
         <span className="font-medium">Extraction complete</span>
@@ -41,7 +41,7 @@ export function ProcessingSteps({ current, status, compact }) {
             >
               <span className="flex size-5 items-center justify-center">
                 {done ? (
-                  <span className="flex size-5 items-center justify-center rounded-full bg-accent text-white">
+                  <span className="flex size-5 items-center justify-center rounded-full bg-accent text-on-accent">
                     <Check className="size-3" strokeWidth={3} />
                   </span>
                 ) : active ? (

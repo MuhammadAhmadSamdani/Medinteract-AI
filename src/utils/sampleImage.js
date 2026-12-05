@@ -8,9 +8,9 @@ export async function renderSamplePrescription(id) {
   c.width = 900
   c.height = 1100
   const g = c.getContext('2d')
-  g.fillStyle = '#fdfdfb'
+  g.fillStyle = '#ffffff'
   g.fillRect(0, 0, c.width, c.height)
-  g.fillStyle = '#0f8a5f'
+  g.fillStyle = '#171717'
   g.fillRect(0, 0, c.width, 10)
   g.fillStyle = '#111'
   g.font = '600 30px Georgia, serif'

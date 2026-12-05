@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Settings2, Stethoscope, Database, UserRound, Sun, Moon, Monitor, Trash2, Download } from 'lucide-react'
+import { Settings2, Stethoscope, Database, UserRound, Trash2, Download } from 'lucide-react'
+import { ThemePicker } from './ThemePicker'
 import { Modal, Segmented, Switch, Button, ConfirmDialog, Select, Badge } from '../ui'
 import { useUI } from '../../context/UIContext'
 import { useSettings } from '../../context/ThemeProvider'
@@ -65,16 +66,7 @@ export function SettingsModal() {
             {settingsTab === 'general' && (
               <>
                 <Row title="Theme">
-                  <Segmented
-                    size="sm"
-                    value={settings.theme}
-                    onChange={(theme) => update({ theme })}
-                    options={[
-                      { value: 'light', label: 'Light', icon: Sun },
-                      { value: 'dark', label: 'Dark', icon: Moon },
-                      { value: 'system', label: 'System', icon: Monitor },
-                    ]}
-                  />
+                  <ThemePicker />
                 </Row>
                 <Row title="Explanation language" hint="Default language for Patient View explanations.">
                   <Select value={settings.language} onChange={(e) => update({ language: e.target.value })} className="w-36">
@@ -186,7 +178,7 @@ export function SettingsModal() {
         onConfirm={async () => {
           await files.clearAll()
           local.clearAll()
-          window.location.href = '/'
+          window.location.href = import.meta.env.MODE === 'client' ? window.location.pathname : '/'
         }}
       />
     </>

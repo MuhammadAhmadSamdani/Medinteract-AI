@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, HashRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { ThemeProvider } from './context/ThemeProvider'
 import { AuthProvider } from './context/AuthContext'
 import { HistoryProvider } from './context/HistoryContext'
@@ -20,6 +20,9 @@ const InteractionDatabase = lazy(() => import('./pages/admin/InteractionDatabase
 const Statistics = lazy(() => import('./pages/admin/Statistics'))
 const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'))
 
+// The client preview build is opened from disk, where only hash URLs work.
+const Router = import.meta.env.MODE === 'client' ? HashRouter : BrowserRouter
+
 const Loading = () => (
   <div className="flex h-full items-center justify-center text-muted">
     <Spinner />
@@ -33,7 +36,7 @@ export default function App() {
         <HistoryProvider>
           <ToastProvider>
             <UIProvider>
-              <BrowserRouter>
+              <Router>
                 <Suspense fallback={<Loading />}>
                   <Routes>
                     <Route path="/login" element={<Login />} />
@@ -56,7 +59,7 @@ export default function App() {
                     <Route path="*" element={<Navigate to="/" replace />} />
                   </Routes>
                 </Suspense>
-              </BrowserRouter>
+              </Router>
             </UIProvider>
           </ToastProvider>
         </HistoryProvider>
